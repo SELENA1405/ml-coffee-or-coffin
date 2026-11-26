@@ -1,0 +1,23 @@
+services:
+  ml-training:
+    build: .
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./dataset:/app/dataset
+      - ./main.ipynb:/app/main.ipynb
+    environment:
+      - PYTHONUNBUFFERED=1
+    working_dir: /app
+    command: jupyter lab --ip=0.0.0.0 --port=8080 --no-browser --log-level=info
+
+  streamlit-workflow:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dataset:/app/dataset
+    environment:
+      - PYTHONUNBUFFERED=1
+    working_dir: /app
+    command: streamlit run app.py --server.address=0.0.0.0 --server.port=8080
