@@ -8,16 +8,19 @@ WORKDIR /app
 RUN python -m pip install --no-cache-dir --upgrade pip \
     && python -m pip install --no-cache-dir \
         jupyterlab \
-        matplotlib \
+        "matplotlib>=3.9" \
         numpy \
         pandas \
         scikit-learn \
         scipy \
+        seaborn \
         streamlit
 
 COPY app.py ./app.py
+COPY .streamlit/ ./.streamlit/
 COPY dataset/ ./dataset/
 COPY main.ipynb ./main.ipynb
+COPY coffee_health_ml_project.ipynb ./coffee_health_ml_project.ipynb
 
 EXPOSE 8080
 

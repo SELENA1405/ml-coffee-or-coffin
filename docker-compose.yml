@@ -6,6 +6,7 @@ services:
     volumes:
       - ./dataset:/app/dataset
       - ./main.ipynb:/app/main.ipynb
+      - ./coffee_health_ml_project.ipynb:/app/coffee_health_ml_project.ipynb
     environment:
       - PYTHONUNBUFFERED=1
     working_dir: /app

@@ -15,7 +15,7 @@ The notebook and dashboard use [`dataset/synthetic_coffee_health.csv`](../datase
 | `Health_Issues` | A health-issues category; some records may be blank. |
 | `Smoking`, `Alcohol_Consumption` | Lifestyle fields encoded as values in the data. |
 
-The notebook splits feature rows into training and test sets, imputes missing values, scales numeric fields, and one-hot encodes categorical fields. It does not currently have a target label or a trained model.
+The target is built from `Health_Issues`: `Has_Health_Issue` (any issue vs. `None`) and `Severity` (None / Mild / Moderate+Severe; `Severe` has only 17 rows, so it is merged with `Moderate`). The text `None` means *no health issue* and is read as a category, not a missing value. `ID`, `Caffeine_mg` (duplicate of `Coffee_Intake`), and `Sleep_Quality` / `Stress_Level` (both derived from `Sleep_Hours`) are dropped before modelling. Data are split 80/20 (stratified) before scaling and one-hot encoding, which happen inside scikit-learn pipelines to avoid leakage.
 
 ## Important limitations
 
