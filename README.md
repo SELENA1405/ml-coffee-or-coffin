@@ -7,11 +7,17 @@ This project explores whether coffee and caffeine intake are associated with hea
 Instead, the project asks a question the data *can* answer: **can we predict whether a person has a health issue (and how severe it is) from coffee intake and lifestyle, and does coffee actually matter?**
 
 - **Main model:** binary classification of `Has_Health_Issue` (None vs. Mild/Moderate/Severe).
-- **Extension:** 3-class severity (None / Mild / Moderate+Severe).
-- **Models:** majority-class baseline, Logistic Regression, Decision Tree and Random Forest (tuned with 5-fold CV).
-- **Key result:** tree models reach ≈98–99% test accuracy using only sleep hours, age and BMI. Coffee looks related at first, but the link disappears once sleep is held constant (heavy coffee drinkers sleep less).
+- **Evaluation:** a recall-focused decision threshold (chosen by cross-validation on the training set) and a probability-calibration check.
+- **Extension A:** 3-class severity (None / Mild / Moderate+Severe).
+- **Extension B:** regression of `Sleep_Hours` on coffee intake, plus a two-step coffee → sleep → risk what-if.
+- **Models:** majority-class baseline, Logistic Regression, Decision Tree and Random Forest (tuned with 5-fold CV); mean baseline, Linear Regression and KNN Regression for the extension.
+- **Key results:**
+  - Tree models reach ≈99% test accuracy using only sleep hours, age and BMI.
+  - A threshold of 0.35 cuts the Random Forest's missed cases from 25 to 3, for 16 extra false alarms.
+  - The Random Forest's scores are not calibrated probabilities.
+  - Coffee has no direct effect. Each cup goes with ≈10 minutes less sleep, but coffee explains only ≈3% of sleep (R² ≈ 0.03).
 
-The Streamlit app (`app.py`) presents the whole workflow (data checks, EDA, models, interpretation, severity extension) and has a *Try a prediction* page. The full analysis is also in [`coffee_health_ml_project.ipynb`](coffee_health_ml_project.ipynb).
+The Streamlit app (`app.py`) presents the whole workflow: data checks, EDA, models, threshold & reliability, interpretation, and both extensions. It also has a *Try a prediction* page. The full analysis is in [`coffee_health_ml_project.ipynb`](coffee_health_ml_project.ipynb); see [`docs/model.md`](docs/model.md) for a summary of the models.
 
 ## Get started
 

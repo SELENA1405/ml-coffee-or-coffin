@@ -18,6 +18,7 @@ RUN python -m pip install --no-cache-dir --upgrade pip \
 
 COPY app.py ./app.py
 COPY .streamlit/ ./.streamlit/
+COPY assets/ ./assets/
 COPY dataset/ ./dataset/
 COPY main.ipynb ./main.ipynb
 COPY coffee_health_ml_project.ipynb ./coffee_health_ml_project.ipynb

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="36" viewBox="0 0 190 36">
+  <g fill="none" stroke="#743014" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 13h21v8a8 8 0 0 1-8 8h-5a8 8 0 0 1-8-8z" fill="#9D9167"/>
+    <path d="M24 15.5h2.5a4 4 0 0 1 0 8H24"/>
+    <path d="M9.5 3c-1.6 2.4 1.6 4 0 6.5M16.5 3c-1.6 2.4 1.6 4 0 6.5"/>
+  </g>
+  <text x="37" y="24.5" font-family="Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#442D1C">Coffee or Coffin</text>
+</svg>

@@ -1,0 +1,27 @@
+# Theme built from the "Golden Batter / Toasted Caramel / Spiced Wine / Olive Harvest / Cowhide Cocoa" palette.
+[theme]
+base = "light"
+primaryColor = "#743014"              # Spiced Wine: sliders, tabs, toggles, focus rings
+backgroundColor = "#FCFAF5"           # warm near-white (page adds soft palette glows in CSS)
+secondaryBackgroundColor = "#F6EFDF"  # pale Golden Batter: inputs, code, dataframes
+textColor = "#442D1C"                 # Cowhide Cocoa
+borderColor = "#E3D2AE"
+linkColor = "#84592B"                 # Toasted Caramel
+greenColor = "#6E6643"                # dark Olive Harvest (positive deltas)
+redColor = "#743014"                  # Spiced Wine (negative deltas)
+orangeColor = "#84592B"
+yellowColor = "#9D9167"
+baseRadius = "10px"
+font = "sans-serif"
+
+[theme.sidebar]
+backgroundColor = "#EDEBDE"           # light Olive Harvest tint
+secondaryBackgroundColor = "#DEDBC6"  # active / hover item: a shade deeper olive
+borderColor = "#D6D2BC"
+textColor = "#442D1C"
+
+[client]
+toolbarMode = "minimal"   # hide the "Deploy" button in the top bar
+
+[browser]
+gatherUsageStats = false
